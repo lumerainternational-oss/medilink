@@ -1,0 +1,50 @@
+{
+  "name": "@medilink/server",
+  "version": "1.0.0",
+  "description": "MediLink API — Fastify modular monolith",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.0.0" },
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/server.js",
+    "workers": "tsx src/workers/index.ts",
+    "workers:prod": "node dist/workers/index.js",
+    "migrate": "psql $DATABASE_URL -f migrations/001_initial_schema.sql",
+    "seed": "tsx src/db/seed.ts",
+    "lint": "eslint src --ext .ts",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@fastify/cors": "^9.0.1",
+    "@fastify/helmet": "^11.1.1",
+    "@fastify/jwt": "^8.0.1",
+    "@fastify/rate-limit": "^9.1.0",
+    "@fastify/sensible": "^5.6.0",
+    "@fastify/swagger": "^8.14.0",
+    "@fastify/swagger-ui": "^4.0.0",
+    "argon2": "^0.40.1",
+    "drizzle-orm": "^0.30.10",
+    "fastify": "^4.27.0",
+    "fastify-plugin": "^4.5.1",
+    "ioredis": "^5.4.1",
+    "jose": "^5.4.0",
+    "node-forge": "^1.3.1",
+    "otplib": "^12.0.1",
+    "pg": "^8.12.0",
+    "pino": "^9.2.0",
+    "pino-pretty": "^11.2.1",
+    "bullmq": "^5.8.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/pg": "^8.11.6",
+    "@types/node-forge": "^1.3.11",
+    "tsx": "^4.15.0",
+    "typescript": "^5.5.0",
+    "vitest": "^1.6.0"
+  }
+}
